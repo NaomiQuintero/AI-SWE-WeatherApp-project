@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Weather</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="weather-card">
+      <p class="eyebrow">Proyecto de practica</p>
+      <h1>Consulta el clima de una ciudad</h1>
+      <p class="intro">
+        Escribe una ciudad para ver su temperatura actual y una descripcion sencilla del clima.
+      </p>
+      <p class="privacy-note">
+        La ciudad consultada se envia a Open-Meteo y puede guardarse localmente por 1 hora para mejorar rendimiento.
+      </p>
+
+      <form id="weather-form" class="weather-form">
+        <label class="label" for="city-input">Ciudad</label>
+        <div class="form-row">
+          <input
+            id="city-input"
+            name="city"
+            type="text"
+            placeholder="Ej. Madrid"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <h2 id="result-city"></h2>
+        <p class="temperature"><span id="result-temp">--</span> °C</p>
+        <p id="result-description" class="description"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="src/api.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
